@@ -6,7 +6,7 @@ class ProductsController < ApplicationController
 
     def show
         product = Product.find(params[:id])
-        if production 
+        if product 
             render json: product, status: :ok
         else
             render json:{error: "Product not found"}, status: :not_found
