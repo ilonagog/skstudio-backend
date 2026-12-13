@@ -5,7 +5,7 @@ class ProductsController < ApplicationController
     end
 
     def show
-        product = Product.find(params[:id])
+        product = Product.find_by(id: params[:id])
         if product 
             render json: product, status: :ok
         else
@@ -14,13 +14,32 @@ class ProductsController < ApplicationController
     end
 
     def create
-        product = Product.create(product_params)
-        render json: product, status: :created
+        product = Product.new(product_params)
+        if product.save   
+            render json: product, status: :created
+        else 
+            render json: {errors: product.errors.full_messages} ,
+            status: :uprocessable_entiry
+        end
+    end
+
+    def update
+        product = Product.find_by(id: params[:id])
+        unless product
+            return render json: {error: "Product not found"},
+            status: :not_found
+        end
+        if product.update(product_params)
+            render json: product, status: :ok
+        else
+            render json: {errors: product.errors.full_messages},
+                    status: :uprocessable_entiry
+        end
     end
 
     private
 
     def product_params
-        params.permit(:name, :description, :image_url, :category, :price, :material, :color, :stock_quantity)
+        params.require(:product).permit(:name, :description, :category, :price, :material, :color, :stock_quantity, images: [])
     end
 end
