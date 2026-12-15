@@ -15,7 +15,7 @@ class SessionsController < ApplicationController
             }, status: :ok
         else
             render json: {error: "Invalid email or password"},
-                status: :unathorized
+                status: :unauthorized
         end
     end
     def destroy

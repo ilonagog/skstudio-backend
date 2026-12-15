@@ -5,7 +5,7 @@ Rails.application.routes.draw do
   resources :products
   resources :users
 
-  get "/me", to: "user#show"
+  get "/me", to: "users#show"
   post "/signup", to: "users#create"
   post "/login", to: "sessions#create"
   delete "/logout", to: "sessions#destroy"
